@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Spartan:wght@100&display=swap');
+
+h1 {
+    font-size: 50px;
+    line-height: 64px;
+    color: #222;
+}
+
+h2 {
+    font-size: 46px;
+    line-height: 54px;
+    color: #222;
+}
+
+.p1 {
+    font-size: 16px;
+    color: #465b52;
+    margin: 15px 0 28px 0;
+}
+
+#hero {
+    background-image: url("https://www.urbansider.com/wp-content/uploads/Posts/Recommendations/baguettes_bread_breadbasket_bakery.jpg");
+    height: 90vh;
+    width: 100%;
+    background-position: top 25% right 0;
+    background-size: cover;
+    padding: 0 80px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+}
+
+#hero h4 {
+    padding-bottom: 15px;
+}
+
+#hero h1 {
+    color: #088178;
+}
+
+.h1{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight : bold;
+    margin : 20px;
+    font-size : 30px;
+}
+
+.paragraph{
+    font-family : sans-serif;
+    font-size : 18px;
+    padding-top : 10px;
+    margin : 20px;
+    color :rgb(192, 9, 52)
+}

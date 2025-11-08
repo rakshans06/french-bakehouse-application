@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura | Online Store</title>
+    <link rel="stylesheet" href="menubar.css">
+</head>
+
+<body>
+    <div class="background">
+        <div class="card-top"> Let's end those craves in your stomach!! </div>
+
+       
+        <div class="card">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.YCeNJTgZ2YGOWoObhBrybgHaHa?pid=Api&P=0&h=180" alt="Red Velvet Cupcakes">
+
+            <div class="card-content">
+                <h3 class="card-title">Red Velvet Cupcakes</h3>
+                <pclass="card-desc">6 pieces of savoury, fluffy cupcakes</p>
+
+                <div class="card-bottom">
+                    <div>
+                        <span class="badge">BESTSELLER</span>
+                        <span class="price">₹144</span>
+                    </div>
+                    <button class="add-btn">ADD +</button>
+                </div>
+            </div>
+        </div>
+
+
+         <div class="card">
+            <img src="https://www.crazyforcrust.com/wp-content/uploads/2015/03/lemon-tarts-3-1024x1536.jpg" alt="Lemon Tarts">
+
+            <div class="card-content">
+                <h3 class="card-title">Lemon Tarts</h3>
+                <p class="card-desc">6 pieces of Tiny, honey looking lemon flavoured tarts thats takes you to all the way to Cheleng Chuk</p>
+
+                <div class="card-bottom">
+                    <div>
+                        <span class="badge">BESTSELLER</span>
+                        <span class="price">₹144</span>
+                    </div>
+                    <button class="add-btn">ADD +</button>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="card">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.3i9iLwdhbU1tu94E18jS-gAAAA?pid=Api&P=0&h=180" alt="Chocolate Tarts">
+
+            <div class="card-content">
+                <h3 class="card-title">Chocolate Tarts</h3>
+                <p class="card-desc"> 6 pieces of Tiny love and richness filled baskets of chocolate</p>
+
+                <div class="card-bottom">
+                    <div>
+                        <span class="badge">BESTSELLER</span>
+                        <span class="price">₹144</span>
+                    </div>
+                    <button class="add-btn">ADD +</button>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="card">
+            <img src="https://tse4.mm.bing.net/th/id/OIP.x7R6pgnkLSvZ4Vfyabm8oAHaFu?pid=Api&P=0&h=180" alt="Chocochip cookie">
+
+            <div class="card-content">
+                <h3 class="card-title">Chocochip cookies</h3>
+                <p class="card-desc">4 nos of rich crumbs of chololate between buttery cookie that is soft in the miidle</p>
+
+                <div class="card-bottom">
+                    <div>
+                        <span class="badge">BESTSELLER</span>
+                        <span class="price">₹129</span>
+                    </div>
+                    <button class="add-btn">ADD +</button>
+                </div>
+            </div>
+        </div>
+
+
+
+        
+        <div class="card">
+            <img src="https://tse4.mm.bing.net/th/id/OIP.Rx5OG_IhAH2JbAJHk9WaSwHaHa?pid=Api&P=0&h=180" alt="Sourdough bread">
+
+            <div class="card-content">
+                <h3 class="card-title">Sourdough bread</h3>
+                <p class="card-desc">1 nos of Rich sourdough, git friendly freshly baked bread </p>
+
+                <div class="card-bottom">
+                    <div>
+                        <span class="badge">BESTSELLER</span>
+                        <span class="price">₹59</span>
+                    </div>
+                    <button class="add-btn">ADD +</button>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+
+    <script>
+// Cart array to hold selected items
+let cart = [];
+
+// Select all "ADD +" buttons
+const addButtons = document.querySelectorAll('.add-btn');
+
+addButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+        const card = btn.closest('.card');
+        const title = card.querySelector('.card-title').innerText;
+        const price = card.querySelector('.price').innerText;
+        const img = card.querySelector('img').src;
+
+        // Add item to cart array
+        cart.push({ title, price, img });
+
+        // Show "View Cart" button if it doesn't exist
+        let viewCartBtn = document.getElementById('viewCartBtn');
+        if (!viewCartBtn) {
+            viewCartBtn = document.createElement('button');
+            viewCartBtn.id = 'viewCartBtn';
+            viewCartBtn.innerText = 'View Cart';
+            
+            // Style it
+            viewCartBtn.style.position = 'fixed';
+            viewCartBtn.style.bottom = '20px';
+            viewCartBtn.style.right = '20px';
+            viewCartBtn.style.padding = '10px 20px';
+            viewCartBtn.style.backgroundColor = '#ff6f61';
+            viewCartBtn.style.color = '#fff';
+            viewCartBtn.style.border = 'none';
+            viewCartBtn.style.borderRadius = '5px';
+            viewCartBtn.style.cursor = 'pointer';
+
+            document.body.appendChild(viewCartBtn);
+
+            // Click event to go to cart page
+            viewCartBtn.addEventListener('click', () => {
+                // Save items to localStorage
+                localStorage.setItem('cartItems', JSON.stringify(cart));
+                // Redirect to cart.html
+                window.location.href = 'cart.html';
+            });
+        }
+    });
+});
+</script>
+
+</body>
+</html>
